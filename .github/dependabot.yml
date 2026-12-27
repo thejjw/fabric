@@ -1,0 +1,45 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories:
+      - /images/baseos
+      - /images/ccenv
+      - /images/orderer
+      - /images/peer
+      - /images/tools
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: gomod
+    directories:
+      - /
+      - /ccaas_builder
+      - /integration/chaincode/module
+      - /tools
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: pip
+    directories:
+      - /docs
+      - /docs/source
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
